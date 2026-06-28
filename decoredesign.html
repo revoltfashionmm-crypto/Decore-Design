@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DecoreDesign — Architecture & Interior Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --off-black: #111111;
+    --dark: #181818;
+    --mid: #2a2a2a;
+    --border: #2e2e2e;
+    --text-dim: #6b6b6b;
+    --text-mid: #999999;
+    --text-light: #cccccc;
+    --white: #f5f4f1;
+    --accent: #c8a96e;
+    --accent-dim: rgba(200,169,110,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 60px;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    padding: 18px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 120px 60px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--accent);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 40px;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-mid);
+    max-width: 380px;
+    margin-bottom: 52px;
+  }
+  .hero-cta {
+    display: flex; gap: 20px; align-items: center;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    text-decoration: none;
+    padding: 16px 36px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost {
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 10px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); }
+  .btn-ghost::after {
+    content: '→'; font-size: 16px;
+  }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-image-grid {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-rows: 60% 40%;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+  .hero-img {
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.75) contrast(1.1);
+    transition: filter 0.6s;
+  }
+  .hero-img:hover { filter: brightness(0.9) contrast(1.1); }
+  .hero-img.span-col { grid-column: 1 / -1; }
+
+  .hero-img-1 {
+    background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80');
+    grid-column: 1 / -1;
+  }
+  .hero-img-2 {
+    background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80');
+  }
+  .hero-img-3 {
+    background-image: url('https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=600&q=80');
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 40px; left: 0; right: 0;
+    display: flex; gap: 0;
+    z-index: 3;
+    padding: 0 60px;
+  }
+  .stat {
+    flex: 1;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 20px 0;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 120px 60px; }
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-tag::before {
+    content: ''; display: block;
+    width: 30px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-black); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+  }
+  .about-skills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 36px;
+  }
+  .skill-tag {
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .about-visual {
+    position: relative;
+  }
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    filter: grayscale(20%);
+  }
+  .about-photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    color: var(--text-dim);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .about-badge {
+    position: absolute; bottom: -24px; right: -24px;
+    background: var(--accent);
+    color: var(--black);
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+  .about-badge-num { font-size: 32px; line-height: 1; }
+  .about-badge-text { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── EXPERTISE ── */
+  #services { background: var(--black); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+  .service-card {
+    background: var(--dark);
+    padding: 48px 40px;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.4s;
+  }
+  .service-card:hover { background: var(--mid); }
+  .service-card:hover::before { height: 100%; }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 28px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: var(--accent); opacity: 0.4; }
+  .service-name {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-dim);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--off-black); }
+  .projects-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .project-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 4/5;
+    cursor: pointer;
+  }
+  .project-card.large { grid-column: span 2; aspect-ratio: 16/9; }
+  .project-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+    filter: brightness(0.65);
+  }
+  .project-card:hover .project-img {
+    transform: scale(1.06);
+    filter: brightness(0.45);
+  }
+  .project-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 32px 28px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+    transform: translateY(12px);
+    transition: transform 0.4s;
+  }
+  .project-card:hover .project-info { transform: translateY(0); }
+  .project-cat {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .project-loc {
+    font-size: 12px;
+    color: var(--text-mid);
+    letter-spacing: 0.06em;
+  }
+  .project-arrow {
+    position: absolute; top: 28px; right: 28px;
+    width: 44px; height: 44px;
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-arrow { opacity: 1; }
+
+  /* project bg images */
+  .p1 { background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=80'); }
+  .p2 { background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=700&q=80'); }
+  .p3 { background-image: url('https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?w=700&q=80'); }
+  .p4 { background-image: url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=80'); }
+  .p5 { background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=700&q=80'); }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  #about-detail { background: var(--black); }
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+  }
+  .timeline-col h3 {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 36px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-year {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    padding-top: 2px;
+  }
+  .timeline-role {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .timeline-place {
+    font-size: 13px;
+    color: var(--text-mid);
+    font-style: italic;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--off-black); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+  .contact-info-item {
+    display: flex; gap: 24px;
+    margin-bottom: 36px;
+  }
+  .contact-icon {
+    width: 48px; height: 48px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+    color: var(--accent);
+  }
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .contact-value {
+    font-size: 15px;
+    color: var(--white);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-field {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .form-field label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .form-field input,
+  .form-field textarea {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 16px 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-field input:focus,
+  .form-field textarea:focus { border-color: var(--accent); }
+  .form-submit {
+    background: var(--accent);
+    color: var(--black);
+    border: none; cursor: pointer;
+    padding: 18px 40px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    width: fit-content;
+    transition: opacity 0.2s;
+  }
+  .form-submit:hover { opacity: 0.85; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 48px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+  .footer-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    #home { grid-template-columns: 1fr; }
+    .hero-right { height: 50vh; }
+    .hero-left { padding: 100px 24px 60px; }
+    .hero-stats { padding: 0 24px; flex-wrap: wrap; }
+    section { padding: 80px 24px; }
+    .about-grid, .contact-grid, .timeline-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid, .projects-grid { grid-template-columns: 1fr; }
+    .project-card.large { grid-column: span 1; aspect-ratio: 4/3; }
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .about-badge { bottom: -16px; right: -8px; width: 90px; height: 90px; }
+    .about-badge-num { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Decore<span>Design</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about-detail">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Architecture & Interior Design</div>
+    <h1 class="hero-title">
+      Where Form<br>Meets <em>Function</em>
+    </h1>
+    <p class="hero-desc">
+      4 years of professional experience crafting luxury residences, contemporary spaces, and architectural visions across Southeast Asia and beyond.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-grid">
+      <div class="hero-img hero-img-1"></div>
+      <div class="hero-img hero-img-2"></div>
+      <div class="hero-img hero-img-3"></div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Projects Completed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Countries</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Publications</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-tag">About</div>
+      <h2 class="section-title">Design that<br><em>Tells a Story</em></h2>
+      <p>I am Kaung Si Thu Hein, an architect and interior designer with a Master of Architecture from the University of Portsmouth, UK. My civil engineering background gives me a rare dual fluency in creative vision and structural precision.</p>
+      <p>Currently based in Bangkok, I work across residential, commercial, and hospitality typologies — with a focus on luxury living environments that respond to climate, culture, and context.</p>
+      <div class="about-skills">
+        <span class="skill-tag">3ds Max</span>
+        <span class="skill-tag">SketchUp</span>
+        <span class="skill-tag">AutoCAD</span>
+        <span class="skill-tag">Lumion</span>
+        <span class="skill-tag">D5 Render</span>
+        <span class="skill-tag">AI Tools</span>
+        <span class="skill-tag">Video Editing</span>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-photo-placeholder">
+        <div style="font-size: 40px; color: #3a3a3a;">◈</div>
+        <div>KAUNG SI THU HEIN</div>
+        <div style="font-size:11px; margin-top:4px;">Senior Architect</div>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">4+</div>
+        <div class="about-badge-text">Years</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="services">
+  <div class="section-tag">What I Do</div>
+  <h2 class="section-title">Areas of <em>Expertise</em></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-name">Architecture</div>
+      <p class="service-desc">Conceptual design through construction documentation. Residential, commercial, and mixed-use projects with a focus on contemporary luxury.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-name">Interior Design</div>
+      <p class="service-desc">Curated interiors that translate architectural intent inward — material selection, space planning, lighting, and FF&amp;E coordination.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-name">3D Visualisation</div>
+      <p class="service-desc">Photo-realistic renders and walkthroughs using Lumion, D5, and 3ds Max — bridging design vision and client communication.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Selected <em>Projects</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">All Projects</a>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card large">
+      <div class="project-img p1" style="height:100%; width:100%;"></div>
+      <div class="project-info">
+        <div class="project-cat">Residential · Dubai, UAE</div>
+        <div class="project-name">Modern Residence</div>
+        <div class="project-loc">Contemporary Luxury Living — 1,050 m²</div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img p2" style="height:100%; width:100%;"></div>
+      <div class="project-info">
+        <div class="project-cat">Residential · Dubai, UAE</div>
+        <div class="project-name">21 Residence</div>
+        <div class="project-loc">Modern Minimalist Luxury</div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img p3" style="height:100%; width:100%;"></div>
+      <div class="project-info">
+        <div class="project-cat">Residential · Dubai, UAE</div>
+        <div class="project-name">Sport Car Residence</div>
+        <div class="project-loc">Luxury Living for Car Enthusiasts</div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img p4" style="height:100%; width:100%;"></div>
+      <div class="project-info">
+        <div class="project-cat">Residential · Phuket, Thailand</div>
+        <div class="project-name">Asian Harmony Residence</div>
+        <div class="project-loc">Modern Asian Luxury Home</div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-img p5" style="height:100%; width:100%;"></div>
+      <div class="project-info">
+        <div class="project-cat">Residential · Kyoto, Japan</div>
+        <div class="project-name">Japanese Harmony Residence</div>
+        <div class="project-loc">Modern Japanese Style Home</div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="about-detail">
+  <div class="section-tag">Background</div>
+  <h2 class="section-title">Education &<br><em>Experience</em></h2>
+  <div class="timeline-grid">
+    <div class="timeline-col">
+      <h3>Experience</h3>
+      <div class="timeline-item">
+        <div class="timeline-year">2026 – Now</div>
+        <div>
+          <div class="timeline-role">Senior Architect</div>
+          <div class="timeline-place">Freelance</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022 – 2026</div>
+        <div>
+          <div class="timeline-role">3D Visualiser & Architecture Designer</div>
+          <div class="timeline-place">Decore Design</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021 – 2022</div>
+        <div>
+          <div class="timeline-role">Project Manager</div>
+          <div class="timeline-place">Decore Design</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020 – 2021</div>
+        <div>
+          <div class="timeline-role">Junior Architect</div>
+          <div class="timeline-place">Decore Design</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2019 – 2020</div>
+        <div>
+          <div class="timeline-role">Site Engineer</div>
+          <div class="timeline-place">Mingalar Mandalay</div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-col">
+      <h3>Education & Recognition</h3>
+      <div class="timeline-item">
+        <div class="timeline-year">2022 – 2023</div>
+        <div>
+          <div class="timeline-role">Master of Architecture & Design</div>
+          <div class="timeline-place">University of Portsmouth, UK</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2016 – 2019</div>
+        <div>
+          <div class="timeline-role">Bachelor of Civil Engineering</div>
+          <div class="timeline-place">University of Portsmouth, UK</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div>
+          <div class="timeline-role">Publication — Inguide</div>
+          <div class="timeline-place">Commercial-use Development</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div>
+          <div class="timeline-role">Publication — Paucek</div>
+          <div class="timeline-place">Eco-friendly Building Concept</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div>
+          <div class="timeline-role">Publication — Liceria</div>
+          <div class="timeline-place">Sustainable Residential Design</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <h2 class="section-title">Let's Build<br>the <em>Future Together</em></h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+66 629 503 612</div>
+          <div class="contact-value" style="color:var(--text-mid); font-size:13px; margin-top:4px;">+44 7377 202 302</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">Info@decoredesign.company</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">⌖</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Bangkok, Thailand</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <div class="contact-label">Website</div>
+          <div class="contact-value">www.decoredesign.company</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-field">
+        <label>Your Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="form-field">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-field">
+        <label>Project Brief</label>
+        <textarea rows="5" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="form-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Decore<span>Design</span></div>
+  <p class="footer-copy">© 2026 DecoreDesign. All Rights Reserved.</p>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .project-card, .timeline-item, .contact-info-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
